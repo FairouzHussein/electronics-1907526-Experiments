@@ -1,0 +1,127 @@
+svm_histeq_runs
+
+===== SVM_original_SURF_HISTEQ  (02-Dec-2026 12:51:32) =====
+         Label         Count
+    _______________    _____
+
+    COVID               3565
+    Lung_Opacity        6012
+    Normal             10191
+    Viral_Pneumonia     1338
+
+         Label         Count
+    _______________    _____
+
+    COVID               268 
+    Lung_Opacity        268 
+    Normal              268 
+    Viral_Pneumonia     268 
+
+         Label         Count
+    _______________    _____
+
+    COVID              1070 
+    Lung_Opacity       1070 
+    Normal             1070 
+    Viral_Pneumonia    1070 
+
+
+Creating Bag-Of-Features.
+-------------------------
+* Image category 1: COVID
+* Image category 2: Lung_Opacity
+* Image category 3: Normal
+* Image category 4: Viral_Pneumonia
+* Extracting features using a custom feature extraction function: @(I)histeqExtractor(I,feature).
+
+* Extracting features from 5352 images...done. Extracted 484634 features.
+
+* Keeping 80 percent of the strongest features from each category.
+
+* Balancing the number of features across all image categories to improve clustering.
+** Image category 2 has the least number of strongest features: 75720.
+** Using the strongest 75720 features from each of the other image categories.
+
+* Creating a 700 word visual vocabulary.
+* Number of levels: 1
+* Branching factor: 700
+* Number of clustering steps: 1
+
+* [Step 1/1] Clustering vocabulary level 1.
+* Number of features          : 302880
+* Number of clusters          : 700
+* Initializing cluster centers...100.00%.
+* Clustering...completed 51/100 iterations (~0.79 seconds/iteration)...converged in 51 iterations.
+
+* Finished creating Bag-Of-Features
+
+
+Training an image category classifier for 4 categories.
+--------------------------------------------------------
+* Category 1: COVID
+* Category 2: Lung_Opacity
+* Category 3: Normal
+* Category 4: Viral_Pneumonia
+
+* Encoding features for 1072 images...done.
+
+* Finished training the category classifier. Use evaluate to test the classifier on a test set.
+
+
+Predicting categories using a multi-class classifier. Categories are:
+---------------------------------------------------------------------
+
+* Category 1: COVID
+* Category 2: Lung_Opacity
+* Category 3: Normal
+* Category 4: Viral_Pneumonia
+
+* Processing 4280 images...done.
+* Finished processing all image sets.
+
+                            pred_COVID    pred_Lung_Opacity    pred_Normal    pred_Viral_Pneumonia
+                            __________    _________________    ___________    ____________________
+
+    true_COVID                 645               207               195                  23        
+    true_Lung_Opacity          168               716               168                  18        
+    true_Normal                148               106               696                 120        
+    true_Viral_Pneumonia        15                22                 5                1028        
+
+           class           precision    recall      f1      support
+    ___________________    _________    ______    ______    _______
+
+    {'COVID'          }     0.6609      0.6028    0.6305     1070  
+    {'Lung_Opacity'   }     0.6813      0.6692    0.6752     1070  
+    {'Normal'         }     0.6541      0.6505    0.6523     1070  
+    {'Viral_Pneumonia'}     0.8646      0.9607    0.9101     1070  
+
+Corrected metrics: accuracy (Eq. 6) 0.7208 | balanced accuracy 0.7208 | macro P 0.7152 | macro F1 0.7170
+2022-style metrics: Accuracy 0.7208 | Precision 0.7152 | Recall 0.7208 | f1_score (2022 expression) 2.8832
+
+===== SVM_corrected_SURF_HISTEQ  (02-Dec-2026 12:59:53) =====
+         Label         Count
+    _______________    _____
+
+    COVID              2861 
+    Lung_Opacity       4809 
+    Normal             8153 
+    Viral_Pneumonia    1071 
+
+         Label         Count
+    _______________    _____
+
+    COVID               704 
+    Lung_Opacity       1203 
+    Normal             2038 
+    Viral_Pneumonia     267 
+
+
+Creating Bag-Of-Features.
+-------------------------
+* Image category 1: COVID
+* Image category 2: Lung_Opacity
+* Image category 3: Normal
+* Image category 4: Viral_Pneumonia
+* Extracting features using a custom feature extraction function: @(I)histeqExtractor(I,feature).
+
+* Extracting features from 16894 images...
