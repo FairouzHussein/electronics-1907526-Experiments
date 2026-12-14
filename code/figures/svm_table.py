@@ -1,7 +1,10 @@
 import json, glob, os, re, sys
 import pandas as pd
 from math import comb
+# Usage: python svm_table.py <folder containing results/SVM_*> [out_dir]
 R = sys.argv[1]
+OUT = sys.argv[2] if len(sys.argv) > 2 else '.'
+os.makedirs(OUT, exist_ok=True)
 rows = []
 for m in sorted(glob.glob(os.path.join(R, 'results', 'SVM_*', 'metrics.json'))):
     d = json.load(open(m)); log = os.path.join(os.path.dirname(m), 'matlab_log.txt')
@@ -11,7 +14,7 @@ for m in sorted(glob.glob(os.path.join(R, 'results', 'SVM_*', 'metrics.json'))):
         feats = int(f[0]) if f else None
     d['features_extracted'] = feats; rows.append(d)
 df = pd.DataFrame(rows)
-df.to_csv('/mnt/user-data/outputs/rerun/evidence/data/SVM_all24_metrics.csv', index=False)
+df.to_csv(os.path.join(OUT, 'SVM_all24_metrics.csv'), index=False)
 cols = ['overall_accuracy_eq6', 'balanced_accuracy_macro_recall', 'macro_f1']
 piv = df.pivot_table(index=['protocol', 'feature'], columns='variant', values=cols)
 out = []
@@ -35,6 +38,6 @@ for (p, f), r in piv.iterrows():
                     bal_ORIGINAL=ba, bal_CLAHE=bb, diff_bal=round(bb - ba, 4), same_test_images=same,
                     only_ORIGINAL_correct=n10, only_CLAHE_correct=n01, mcnemar_exact_p=None if pval is None else float(f'{pval:.3g}')))
 t = pd.DataFrame(out)
-t.to_csv('/mnt/user-data/outputs/rerun/evidence/data/SVM_CLAHE_vs_ORIGINAL_paired.csv', index=False)
+t.to_csv(os.path.join(OUT, 'SVM_CLAHE_vs_ORIGINAL_paired.csv'), index=False)
 pd.set_option('display.width', 250); print(t.to_string(index=False))
 print(df[['run', 'features_extracted']].to_string(index=False))
