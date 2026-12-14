@@ -1,6 +1,6 @@
 # Re-run of electronics-1907526: protocol and decisions log
 
-This log records the protocol of the re-run and every change made to it, each dated and written down before the runs it affected were started. It shows that no setting was chosen after seeing test results, and that no run was dropped or repeated to improve a result.
+This log records the protocol of the re-run and every change made to it, each dated and written down before the runs it affected were started. It records that every selection rule (checkpoint, learning rate, SVM vocabulary) used training or validation data only, and that no run was dropped or repeated to improve a result. Test accuracy was printed at the end of each run and, from 23 November, also logged after each epoch, so earlier test results were available when later amendments were made; no amendment or selection rule used them (see the clarification of 10 December).
 
 Times are Australian Eastern Daylight Time (UTC+11). Independent timestamps for the runs are in each run's `settings.json`, in the Kaggle notebook version history, and in the file dates of the shared outputs.
 
@@ -17,7 +17,7 @@ Times are Australian Eastern Daylight Time (UTC+11). Independent timestamps for 
 
 **Model selection and testing**
 - The checkpoint is the epoch with the lowest validation loss.
-- The test set is evaluated once, with the selected checkpoint. It is never used for vocabulary learning, tuning or checkpoint selection.
+- The test set is evaluated once, with the selected checkpoint. It is never used for vocabulary learning, tuning or checkpoint selection. *(Amended 23 November, see Section 2: test accuracy is also logged after each epoch for an explanatory analysis; the log is never used for selection.)*
 
 **Models**
 - CNN: the five convolutional layers of Section 4.3 of the article; input 299 × 299 × 1; Adam, learning rate 0.001; batch size 32; 30 epochs.
@@ -25,7 +25,7 @@ Times are Australian Eastern Daylight Time (UTC+11). Independent timestamps for 
 - SVM bag of features: SURF, and MSER, BRISK and Harris detectors with HOG descriptors, reconstructed from the archived extractor. Three protocols:
   - *original*: the archived 2022 pipeline (class balancing; 20% training / 80% evaluation; vocabulary from all images);
   - *original_8020*: the same pipeline with the 80/20 split stated in the article;
-  - *corrected*: the fixed split above, vocabulary from the training partition only, all images.
+  - *corrected*: the fixed split above, vocabulary from the training partition only, all images. *(Clarified 10 December: as implemented in `svm_runs.m`, the vocabulary and the classifier use the training and validation partitions together, 16,894 images; the test partition is excluded from fitting.)*
 
 **Preprocessing**
 - CLAHE with the settings of the archived MATLAB scripts: clip limit 0.02, Rayleigh distribution, 8 × 8 tiles, the same for every class.
@@ -99,6 +99,12 @@ Times are Australian Eastern Daylight Time (UTC+11). Independent timestamps for 
 - 12:45: a re-run of this row with plain histogram equalization (MATLAB `histeq`, default settings) was planned: two runs (archived 2022 pipeline, corrected protocol). Started at 12:51.
 - 13:08: withdrawn. The article uses "with the histogram equalizer" to mean CLAHE throughout (see the Figure 9 caption, "using CLAHE and SURF features"), so the row is SURF with CLAHE. That configuration had already been re-run on 24 November under all three protocols.
 - By then the first run had finished: SURF with plain histogram equalization, archived 2022 pipeline, accuracy 0.7208. It is reported as an extra run; it is not a configuration of the article and does not replace any published row. The second run was stopped during feature extraction and produced no result.
+
+**10 December 2026 — clarifications after a co-author's review** (no run, setting or result changed)
+- Test-set use: for the principal re-runs, checkpoints were selected by validation loss and learning rates by validation accuracy, under the rules recorded above before the runs they governed. Test accuracy was printed at the end of each run and, from 23 November, logged after each epoch for an explanatory analysis; it was never used by a selection rule. Each amendment above was prompted by training or validation behaviour, available computing time, or the article's own description. The one amendment made after earlier test results were available (30 November, VGG-19 at the lower learning rate) strengthened the comparison model rather than the proposed one.
+- SVM, corrected protocol: vocabulary and classifier from the training and validation partitions (16,894 images), as implemented; the test partition (4,212 images) was excluded from fitting. In the tables, HOG denotes HOG descriptors at Harris corners; MSER and BRISK denote these detectors with HOG descriptors.
+- The fixed 72/8/20 split is used for all principal comparisons. The Figure 12 runs use their own duplicate-aware partitions (original images; 10% of each training partition for validation); the archived-SVM and 2022-procedure runs use the partitions of those procedures.
+- Macro F1 is the arithmetic mean of the per-class F1-scores. McNemar p-values are unadjusted for multiple comparisons.
 
 ## 3. What was run
 
