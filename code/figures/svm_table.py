@@ -28,15 +28,16 @@ for (p, f), r in piv.iterrows():
         return x.set_index('key')
     o, c = load('ORIGINAL'), load('CLAHE')
     same = set(o.index) == set(c.index)
-    pval = None; n01 = n10 = None
+    pval = None; n01 = n10 = None; diff = round(b - a, 4)
     if same:
         c = c.loc[o.index]
         oc = (o['predicted'] == o['class']).values; cc = (c['predicted'] == c['class']).values
         n10 = int((oc & ~cc).sum()); n01 = int((~oc & cc).sum()); n = n10 + n01; k = min(n10, n01)
         pval = min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n) if n else 1.0
-    out.append(dict(protocol=p, feature=f, acc_ORIGINAL=a, acc_CLAHE=b, diff_acc=round(b - a, 4),
+        diff = round((n01 - n10) / len(o), 4)   # v1.2: from the discordant counts, not from rounded accuracies
+    out.append(dict(protocol=p, feature=f, acc_ORIGINAL=a, acc_CLAHE=b, diff_acc=diff,
                     bal_ORIGINAL=ba, bal_CLAHE=bb, diff_bal=round(bb - ba, 4), same_test_images=same,
-                    only_ORIGINAL_correct=n10, only_CLAHE_correct=n01, mcnemar_exact_p=None if pval is None else float(f'{pval:.3g}')))
+                    only_ORIGINAL_correct=n10, only_CLAHE_correct=n01, mcnemar_exact_p=None if pval is None else (round(pval, 4) if pval >= 1e-4 else float(f'{pval:.3g}'))))
 t = pd.DataFrame(out)
 t.to_csv(os.path.join(OUT, 'SVM_CLAHE_vs_ORIGINAL_paired.csv'), index=False)
 pd.set_option('display.width', 250); print(t.to_string(index=False))
