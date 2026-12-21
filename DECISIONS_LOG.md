@@ -122,3 +122,9 @@ Times are Australian Eastern Daylight Time (UTC+11). Independent timestamps for 
 | **Total** | **79** |
 
 Every one of the 79 runs is included in the shared outputs. Five runs collapsed (the network predicts Normal for every image), all of them CNN runs at learning rate 0.001: two main runs, two Figure 12 runs and one 2022-procedure run. No run at 0.0001 collapsed, and VGG-19 never collapsed.
+
+**21 December 2026 — corrections after a co-author's final check** (no run, setting, prediction or result changed)
+- Correction to the entry of 10 December. That entry says that only one amendment (30 November) was made after earlier test results were available. This is not accurate: test accuracy was printed at the end of every run, so earlier test results were available when each later amendment was made. This applies to the additional seeds and the extension of the learning-rate check to CLAHE (23 November, after collapsed runs), the additional Figure 12 repeats (26 November), the VGG-19 runs at the lower learning rate (30 November) and the extra plain histogram-equalization SVM run (2 December). The time and stated reason of each amendment are as recorded above, and each was recorded before the runs it governed; we cannot exclude that visible test results influenced which runs were added. No selection rule used test results. The four SVM configurations of the corrected protocol were ranked on test accuracy for reporting.
+- 27 Wilson intervals of Table S2 and two differences and six p-values of Table S3b were recomputed from integer counts and corrected in the last digit; no significance decision changes.
+- The README statement that the archived-protocol SVM training lists can be regenerated is withdrawn: this has not been checked against the saved predictions.
+- The list of the 59 exact duplicate copies removed before the split is added to `data/`.
